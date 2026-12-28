@@ -49,8 +49,8 @@ the **Credits** table. Search for `const reelItems` and `const credits`.
 6. Optional: cast line (shown in Credits under the title), IMDb link (use it
    as the Credits `url` instead of YouTube).
 7. Should it also be in the Reel, or only in Credits? Reel is for the best
-   work. Where in the order? (Default: newest first, **except** "Wednesday" stays
-   first in Credits because it is the project she is proudest of.)
+   work. Where in the order? (Default: newest first within its group, see
+   the Credits groups below.)
 
 **Get the real title** from YouTube, don't guess it:
 `https://www.youtube.com/oembed?url=<video link>&format=json`
@@ -79,7 +79,16 @@ string; this is how the reel cards show it.
 },
 ```
 
-- Order in `credits`: Wednesday first, then newest to oldest.
+- Credits are shown in two groups, in this order, with small labels:
+  1. **Netflix Series** (any row whose `type` contains "Netflix")
+  2. **Film, Music Video & Commercial** (everything else)
+
+  Inside each group the order is chronological, newest first. The Netflix rows
+  go at the top of `credits`, followed by all the others. The labels are added
+  automatically from `type`, so never add them by hand. A new Netflix project
+  needs "Netflix" in its `type` (like `"Film/TV  · Netflix series"`) and goes at
+  the top of the Netflix group; everything else goes at the top of the second
+  group. Numbering continues across groups by itself.
 - A date range that should stay on one line on phones: write
   `'Sep 2021<br class="date-break" />– Mar 2022'`.
 - The name shows without the type, so don't repeat "Music Video" in `name`.

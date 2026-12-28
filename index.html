@@ -1439,7 +1439,7 @@
         letter-spacing: 0.28em;
         text-transform: uppercase;
         color: var(--teal-label);
-        opacity: 0.8;
+        opacity: 1;
         padding: 22px 0 10px;
         display: block;
       }
@@ -1510,7 +1510,7 @@
         font-size: 11px;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: var(--teal-label);
+        color: rgba(255, 255, 255, 0.72);
         line-height: 17px;
       }
       .shot-sub {
@@ -1530,6 +1530,56 @@
         color: var(--muted);
         text-align: right;
         line-height: 1.35;
+      }
+      /* desktop: same grouping as the mobile card — number, then title with
+         type · role stacked underneath it — and just location and date as
+         their own two columns on the right. No column header row anymore
+         (the info reads on its own). Mobile has its own rules in the
+         max-width: 768px block, untouched. */
+      @media (min-width: 769px) {
+        .shotlist {
+          border-top: 1px solid var(--border);
+        }
+        .shot-row {
+          grid-template-columns: 56px 1fr 200px 110px;
+          grid-template-areas:
+            "num name loc date"
+            ". meta loc date";
+          column-gap: 16px;
+          row-gap: 4px;
+          align-items: start;
+          padding: 15px 0;
+        }
+        .shot-num {
+          grid-area: num;
+          padding-top: 3px;
+        }
+        .shot-name {
+          grid-area: name;
+        }
+        .shot-meta {
+          grid-area: meta;
+          display: flex;
+          flex-wrap: wrap;
+          column-gap: 10px;
+          row-gap: 2px;
+        }
+        .shot-sub {
+          margin-top: 0;
+        }
+        .shot-meta > .shot-sub::before {
+          content: "·";
+          margin-right: 8px;
+          color: rgba(255, 255, 255, 0.45);
+        }
+        .shot-loc {
+          grid-area: loc;
+          padding-top: 3px;
+        }
+        .shot-date {
+          grid-area: date;
+          padding-top: 3px;
+        }
       }
 
       /* ---------- about (its own section now, right under Intro) ---------- */
@@ -2554,14 +2604,6 @@
           <div class="eyebrow reveal">Filmography</div>
           <h2 class="scene-title reveal reveal-delay-1">Credits</h2>
           <div class="scroll-body" id="credits-scroll">
-            <div class="shotlist-head">
-              <div class="col-num">SC#</div>
-              <div class="col-title">Title</div>
-              <div class="col-type">Type</div>
-              <div class="col-role">Role</div>
-              <div class="col-loc">Location</div>
-              <div class="col-date" style="text-align: right">Date</div>
-            </div>
             <div class="shotlist" id="shotlist"></div>
           </div>
         </section>
@@ -3425,7 +3467,7 @@
           // Independent number for mobile rather than deriving one from
           // the actual measured distance, to keep this simple/predictable.
           if (duration == null) {
-            duration = matchMedia("(max-width: 768px)").matches ? 26000 : 16000;
+            duration = matchMedia("(max-width: 768px)").matches ? 34000 : 26000;
           }
           const creditsEl = sceneEls[4];
           if (!creditsEl) return resolve(true);
@@ -5002,6 +5044,15 @@
       // what's actually published.
       const credits = [
         {
+          name: "Sanctuary S2",
+          type: "Film/TV  · Netflix series",
+          sub: "2nd Assistant Camera",
+          loc: "Nagoya, JP",
+          year: "Nov 2026",
+          url: "https://www.netflix.com/title/81144910",
+          cast: "サンクチュアリ -聖域-",
+        },
+        {
           name: "Wednesday",
           type: "Film/TV  · Netflix series",
           sub: "Camera Trainee",
@@ -5018,12 +5069,28 @@
           url: "https://youtu.be/YYzYcQYJNlU",
         },
         {
+          name: "IFE feat. 7",
+          type: "Music Video",
+          sub: "Assistant Director",
+          loc: "Tokyo, JP",
+          year: "Dec 2026",
+          url: "https://youtu.be/Zf2SwMNvAoI",
+        },
+        {
           name: "The Apparatus",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
           year: "Oct 2026",
           url: "https://youtu.be/bLruzOZBn9o",
+        },
+        {
+          name: "Paul Smith Holiday CM",
+          type: "Commercial",
+          sub: "Camera Assistant",
+          loc: "Tokyo, JP",
+          year: "Sep 2026",
+          url: "https://youtu.be/ThKDHhba4C0",
         },
         {
           name: "barbiebl00d",
@@ -5199,11 +5266,12 @@
           url: "https://youtu.be/q-JW7iO9R_w",
         },
         {
-          name: "TAZZ",
-          type: "Commercial",
+          name: "Delia x Adi Despot",
+          type: "Music Video",
           sub: "DIT",
           loc: "Bucharest, RO",
           year: "Oct 2022",
+          url: "https://youtu.be/E07S5LaPUuw",
         },
         {
           name: "Penny",
@@ -5211,6 +5279,7 @@
           sub: "DIT",
           loc: "Bucharest, RO",
           year: "Aug 2022",
+          url: "https://youtu.be/980-R1Psgv8",
         },
 
         {
@@ -5223,7 +5292,22 @@
         },
       ];
       const shotlist = document.getElementById("shotlist");
+      // Credits come in two groups: the Netflix series first, then
+      // everything else (newest first). A small label is inserted whenever
+      // the group changes — decided from the row's type, so no extra field
+      // is needed when adding a new project.
+      let lastGroup = null;
       credits.forEach((row, i) => {
+        const group = /netflix/i.test(row.type)
+          ? "Netflix Series"
+          : "Film, Music Video & Commercial";
+        if (group !== lastGroup) {
+          const label = document.createElement("div");
+          label.className = "shot-cat";
+          label.textContent = group;
+          shotlist.appendChild(label);
+          lastGroup = group;
+        }
         const el = document.createElement(row.url ? "a" : "div");
         el.className = "shot-row";
         if (row.url) {
