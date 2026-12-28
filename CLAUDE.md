@@ -80,15 +80,15 @@ string; this is how the reel cards show it.
 ```
 
 - Credits are shown in two groups, in this order, with small labels:
-  1. **Netflix Series** (any row whose `type` contains "Netflix")
+  1. **Netflix Series** (rows that have `netflix: true`)
   2. **Film, Music Video & Commercial** (everything else)
 
   Inside each group the order is chronological, newest first. The Netflix rows
   go at the top of `credits`, followed by all the others. The labels are added
-  automatically from `type`, so never add them by hand. A new Netflix project
-  needs "Netflix" in its `type` (like `"Film/TV  · Netflix series"`) and goes at
-  the top of the Netflix group; everything else goes at the top of the second
-  group. Numbering continues across groups by itself.
+  automatically, so never add them by hand. A new Netflix project has
+  `type: "Film/TV"` plus the extra line `netflix: true,` (see Sanctuary S2 in
+  `credits` as the example) and goes at the top of the Netflix group; everything
+  else goes at the top of the second group. Numbering continues across groups by itself.
 - A date range that should stay on one line on phones: write
   `'Sep 2021<br class="date-break" />– Mar 2022'`.
 - The name shows without the type, so don't repeat "Music Video" in `name`.
