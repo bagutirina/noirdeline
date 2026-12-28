@@ -70,6 +70,7 @@ string; this is how the reel cards show it.
 ```js
 {
   name: "Artist",
+  group: "other",                    // "netflix" or "other" (see below)
   type: "Music Video",
   sub: "Camera Operator & Editor",   // Adelina's role
   loc: "Tokyo, JP",
@@ -79,16 +80,19 @@ string; this is how the reel cards show it.
 },
 ```
 
-- Credits are shown in two groups, in this order, with small labels:
-  1. **Netflix Series** (rows that have `netflix: true`)
-  2. **Film, Music Video & Commercial** (everything else)
+- Credits are shown in groups, with a small label above each. The groups are
+  defined in `const creditGroups` (just above `const credits`): an `id` and the
+  `name` shown on the site, in display order. Right now:
+  1. `netflix` → **Netflix Series**
+  2. `other` → **Film, Music Video & Commercial**
 
-  Inside each group the order is chronological, newest first. The Netflix rows
-  go at the top of `credits`, followed by all the others. The labels are added
-  automatically, so never add them by hand. A new Netflix project has
-  `type: "Film/TV"` plus the extra line `netflix: true,` (see Sanctuary S2 in
-  `credits` as the example) and goes at the top of the Netflix group; everything
-  else goes at the top of the second group. Numbering continues across groups by itself.
+  Every credit has a `group: "..."` line with one of those ids (add it right
+  after `name`). A new Netflix project gets `group: "netflix"`, everything else
+  `group: "other"`. Inside a group the order is the order in `credits`:
+  chronological, newest first, so put a new item at the top of its group's rows.
+  The labels and the numbering (which continues across groups) are generated
+  automatically, so never add them by hand. To add, rename or reorder a group,
+  edit only `creditGroups` (and set `group` on the credits that belong to it).
 - A date range that should stay on one line on phones: write
   `'Sep 2021<br class="date-break" />– Mar 2022'`.
 - The name shows without the type, so don't repeat "Music Video" in `name`.

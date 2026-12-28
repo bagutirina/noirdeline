@@ -5042,11 +5042,19 @@
       // three different entries (UTOMURASAKI / MOTHERCOMPLEX / DAYUN, all
       // Jun 2024) — kept as-is rather than guessed-and-fixed, since that's
       // what's actually published.
+      // The groups shown in Credits, in display order. Each credit below has a
+      // `group` pointing at one of these ids. To add a group, rename one, or
+      // reorder them, only this list needs to change. A credit with a missing
+      // or unknown group goes into the last group.
+      const creditGroups = [
+        { id: "netflix", name: "Netflix Series" },
+        { id: "other", name: "Film, Music Video & Commercial" },
+      ];
       const credits = [
         {
           name: "Sanctuary S2",
+          group: "netflix",
           type: "Film/TV",
-          netflix: true,
           sub: "2nd Assistant Camera",
           loc: "Nagoya, JP",
           year: "Nov 2026",
@@ -5055,8 +5063,8 @@
         },
         {
           name: "Wednesday",
+          group: "netflix",
           type: "Film/TV",
-          netflix: true,
           sub: "Camera Trainee",
           loc: "Bucharest, RO",
           year: 'Sep 2021<br class="date-break" />– Mar 2022',
@@ -5064,6 +5072,7 @@
         },
         {
           name: "Kr-Hybrid",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5072,6 +5081,7 @@
         },
         {
           name: "IFE feat. 7",
+          group: "other",
           type: "Music Video",
           sub: "Assistant Director",
           loc: "Tokyo, JP",
@@ -5080,6 +5090,7 @@
         },
         {
           name: "The Apparatus",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5088,6 +5099,7 @@
         },
         {
           name: "Paul Smith Holiday CM",
+          group: "other",
           type: "Commercial",
           sub: "Camera Assistant",
           loc: "Tokyo, JP",
@@ -5096,6 +5108,7 @@
         },
         {
           name: "barbiebl00d",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5104,6 +5117,7 @@
         },
         {
           name: "Kaede Tadano",
+          group: "other",
           type: "Music Video",
           sub: "Camera Assistant + Focus Puller",
           loc: "Tokyo, JP",
@@ -5112,6 +5126,7 @@
         },
         {
           name: "Dayun",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5120,6 +5135,7 @@
         },
         {
           name: "barbiebl00d",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5128,6 +5144,7 @@
         },
         {
           name: "The Oral Cigarettes",
+          group: "other",
           type: "Music Video",
           sub: "1st Assistant Camera",
           loc: "Tokyo, JP",
@@ -5136,6 +5153,7 @@
         },
         {
           name: "UTOMURASAKI",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5143,6 +5161,7 @@
         },
         {
           name: "MORRISON CUP",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5151,6 +5170,7 @@
         },
         {
           name: "MOTHERCOMPLEX",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5158,6 +5178,7 @@
         },
         {
           name: "DAYUN",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5166,6 +5187,7 @@
         },
         {
           name: "AISLE — Dairiku",
+          group: "other",
           type: "Short Film",
           sub: "Camera Assistant + Focus Puller",
           loc: "Tokyo, JP",
@@ -5175,6 +5197,7 @@
         },
         {
           name: "LIL LEAGUE",
+          group: "other",
           type: "Music Video",
           sub: "2nd Assistant Camera",
           loc: "Tokyo, JP",
@@ -5182,6 +5205,7 @@
         },
         {
           name: "KSmiley",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5190,6 +5214,7 @@
         },
         {
           name: "FILA",
+          group: "other",
           type: "Commercial",
           sub: "2nd Assistant Camera",
           loc: "Tokyo, JP",
@@ -5197,6 +5222,7 @@
         },
         {
           name: "Sento",
+          group: "other",
           type: "Short Film",
           sub: "1st Assistant Camera",
           loc: "Tokyo, JP",
@@ -5204,6 +5230,7 @@
         },
         {
           name: "I am Samurai",
+          group: "other",
           type: "Film/TV · Feature film",
           sub: "1st Assistant Camera",
           loc: "Kyoto/Tokyo, JP",
@@ -5211,6 +5238,7 @@
         },
         {
           name: "Yokohama Tire",
+          group: "other",
           type: "Commercial",
           sub: "2nd Assistant Camera",
           loc: "Yokohama, JP",
@@ -5218,6 +5246,7 @@
         },
         {
           name: "The Dragonfly",
+          group: "other",
           type: "Film/TV · Feature film",
           sub: "1st Assistant Camera",
           loc: "Nagoya, JP",
@@ -5225,6 +5254,7 @@
         },
         {
           name: "barbiebl00d",
+          group: "other",
           type: "Music Video",
           sub: "Camera Operator & Editor",
           loc: "Tokyo, JP",
@@ -5233,6 +5263,7 @@
         },
         {
           name: "Capper",
+          group: "other",
           type: "Music Video",
           sub: "1st Assistant Camera",
           loc: "Tokyo, JP",
@@ -5240,6 +5271,7 @@
         },
         {
           name: "Oppo",
+          group: "other",
           type: "Commercial",
           sub: "2nd Assistant Camera",
           loc: "Tokyo, JP",
@@ -5247,6 +5279,7 @@
         },
         {
           name: "Adidas",
+          group: "other",
           type: "Commercial",
           sub: "1st Assistant Camera",
           loc: "Tokyo, JP",
@@ -5254,6 +5287,7 @@
         },
         {
           name: "Braun",
+          group: "other",
           type: "Commercial",
           sub: "2nd Assistant Camera",
           loc: "Chiba, JP",
@@ -5261,6 +5295,7 @@
         },
         {
           name: "Dan Nguyen",
+          group: "other",
           type: "Music Video",
           sub: "2nd Assistant Camera",
           loc: "Kyoto, JP",
@@ -5269,6 +5304,7 @@
         },
         {
           name: "Delia x Adi Despot",
+          group: "other",
           type: "Music Video",
           sub: "DIT",
           loc: "Bucharest, RO",
@@ -5277,6 +5313,7 @@
         },
         {
           name: "Penny",
+          group: "other",
           type: "Commercial",
           sub: "DIT",
           loc: "Bucharest, RO",
@@ -5286,6 +5323,7 @@
 
         {
           name: "Toni and Friends",
+          group: "other",
           type: "Film/TV",
           sub: "Production Assistant",
           loc: "Cluj-Napoca, RO",
@@ -5294,30 +5332,32 @@
         },
       ];
       const shotlist = document.getElementById("shotlist");
-      // Credits come in two groups: the Netflix series first, then
-      // everything else (newest first). A small label is inserted whenever
-      // the group changes — rows marked `netflix: true` form the first
-      // group, everything else the second.
-      let lastGroup = null;
-      credits.forEach((row, i) => {
-        const group = row.netflix
-          ? "Netflix Series"
-          : "Film, Music Video & Commercial";
-        if (group !== lastGroup) {
-          const label = document.createElement("div");
-          label.className = "shot-cat";
-          label.textContent = group;
-          shotlist.appendChild(label);
-          lastGroup = group;
-        }
-        const el = document.createElement(row.url ? "a" : "div");
-        el.className = "shot-row";
-        if (row.url) {
-          el.href = row.url;
-          el.target = "_blank";
-          el.rel = "noopener";
-        }
-        el.innerHTML = `<div class="shot-num">${String(i + 1).padStart(2, "0")}</div>
+      // One label per group, then that group's rows in the order they appear
+      // in `credits` (newest first). Numbering continues across groups.
+      let creditNum = 0;
+      creditGroups.forEach((grp, gi) => {
+        const isLast = gi === creditGroups.length - 1;
+        const rows = credits.filter((row) =>
+          isLast
+            ? row.group === grp.id ||
+              !creditGroups.some((g) => g.id === row.group)
+            : row.group === grp.id,
+        );
+        if (!rows.length) return;
+        const label = document.createElement("div");
+        label.className = "shot-cat";
+        label.textContent = grp.name;
+        shotlist.appendChild(label);
+        rows.forEach((row) => {
+          creditNum++;
+          const el = document.createElement(row.url ? "a" : "div");
+          el.className = "shot-row";
+          if (row.url) {
+            el.href = row.url;
+            el.target = "_blank";
+            el.rel = "noopener";
+          }
+          el.innerHTML = `<div class="shot-num">${String(creditNum).padStart(2, "0")}</div>
             <div class="shot-name">${row.name}${row.cast ? `<span class="shot-cast">${row.cast}</span>` : ""}</div>
             <div class="shot-meta">
               <div class="shot-type">${row.type}</div>
@@ -5327,7 +5367,8 @@
               <div class="shot-loc">${row.loc}</div>
               <div class="shot-date">${row.year}</div>
             </div>`;
-        shotlist.appendChild(el);
+          shotlist.appendChild(el);
+        });
       });
 
       /* ---------- project-type select: dims like the other placeholders until a real option is picked ---------- */
